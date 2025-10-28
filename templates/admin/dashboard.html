@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админка - Управление скидками</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body class="admin-dashboard">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-cog me-2"></i>Админка скидок
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">
+                    <i class="fas fa-user me-1"></i>{{ session.admin_username }}
+                </span>
+                <a class="nav-link" href="{{ url_for('admin_bp.admin_logout') }}">
+                    <i class="fas fa-sign-out-alt me-1"></i>Выйти
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="admin-sidebar">
+                    <div class="list-group">
+                        <a href="{{ url_for('admin_bp.admin_dashboard') }}" 
+                           class="list-group-item list-group-item-action active">
+                            <i class="fas fa-tachometer-alt me-2"></i>Дашборд
+                        </a>
+                        <a href="{{ url_for('admin_bp.admin_settings') }}" 
+                           class="list-group-item list-group-item-action">
+                            <i class="fas fa-sliders-h me-2"></i>Настройки
+                        </a>
+                        <a href="{{ url_for('admin_bp.change_admin_password') }}" 
+                           class="list-group-item list-group-item-action">
+                            <i class="fas fa-key me-2"></i>Смена пароля
+                        </a>
+                        <a href="/" target="_blank" class="list-group-item list-group-item-action">
+                            <i class="fas fa-external-link-alt me-2"></i>Основной интерфейс
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-9">
+                <div class="admin-content">
+                    <h2 class="mb-4"><i class="fas fa-tachometer-alt me-2"></i>Дашборд</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="stats-card">
+                                <div class="stats-icon bg-primary">
+                                    <i class="fas fa-percentage"></i>
+                                </div>
+                                <div class="stats-info">
+                                    <h3>{{ config.available_discounts|length }}</h3>
+                                    <p>Доступных скидок</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="stats-card">
+                                <div class="stats-icon bg-success">
+                                    <i class="fas fa-key"></i>
+                                </div>
+                                <div class="stats-info">
+                                    <h3>{{ config.maxma_api_key[:8] }}...</h3>
+                                    <p>API ключ</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="stats-card">
+                                <div class="stats-icon bg-info">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <div class="stats-info">
+                                    <h3>v1.0</h3>
+                                    <p>Версия системы</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">
+                                        <i class="fas fa-list me-2"></i>Доступные скидки
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="discounts-list">
+                                        {% for discount in config.available_discounts %}
+                                            <span class="badge bg-primary me-1 mb-1">{{ discount }}%</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">
+                                        <i class="fas fa-rocket me-2"></i>Быстрые действия
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-grid gap-2">
+                                        <a href="{{ url_for('admin_bp.admin_settings') }}" class="btn btn-primary">
+                                            <i class="fas fa-sliders-h me-2"></i>Настройки системы
+                                        </a>
+                                        <a href="/" target="_blank" class="btn btn-outline-primary">
+                                            <i class="fas fa-external-link-alt me-2"></i>Открыть основной интерфейс
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
